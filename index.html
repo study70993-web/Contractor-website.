@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contractor Ledger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=24" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M4 19.5V7.2L12 3l8 4.2v12.3h-5.4v-6.2H9.4v6.2H4Z" />
+              <path d="M8 9.2h8M8 11.8h8" />
+            </svg>
+          </span>
+          <div class="brand-copy">
+            <p class="eyebrow">Contractor</p>
+            <div class="brand-name-view">
+              <h1 id="contractorName">Ledger</h1>
+              <button
+                id="editNameButton"
+                class="mini-icon-button"
+                type="button"
+                aria-label="Edit contractor name"
+                title="Edit name"
+              >
+                <span class="icon" data-icon="edit"></span>
+              </button>
+            </div>
+            <form id="brandNameForm" class="brand-name-form" hidden>
+              <input
+                id="contractorNameInput"
+                type="text"
+                maxlength="28"
+                autocomplete="off"
+                aria-label="Contractor name"
+              />
+              <button class="mini-icon-button save" type="submit" aria-label="Save name" title="Save">
+                <span class="icon" data-icon="check"></span>
+              </button>
+              <button
+                id="cancelNameButton"
+                class="mini-icon-button"
+                type="button"
+                aria-label="Cancel edit"
+                title="Cancel"
+              >
+                <span class="icon" data-icon="close"></span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Business sections">
+          <a class="nav-link active" href="#overview">
+            <span class="icon" data-icon="dashboard"></span>
+            Overview
+          </a>
+          <a class="nav-link" href="#expenses">
+            <span class="icon" data-icon="receipt"></span>
+            Expenses
+          </a>
+          <a class="nav-link" href="#credit">
+            <span class="icon" data-icon="credit"></span>
+            Credit
+          </a>
+          <a class="nav-link" href="#debit">
+            <span class="icon" data-icon="debit"></span>
+            Debit
+          </a>
+          <a class="nav-link" href="#payables">
+            <span class="icon" data-icon="payable"></span>
+            To Pay
+          </a>
+          <a class="nav-link" href="#receivables">
+            <span class="icon" data-icon="receivable"></span>
+            To Receive
+          </a>
+          <a class="nav-link" href="#reports">
+            <span class="icon" data-icon="report"></span>
+            Reports
+          </a>
+        </nav>
+
+        <section class="calculator-panel" aria-labelledby="calculator-title">
+          <div class="calculator-head">
+            <div>
+              <p class="eyebrow">Quick tool</p>
+              <h2 id="calculator-title">Calculator</h2>
+            </div>
+            <button class="calc-clear" type="button" data-calc-action="clear">AC</button>
+          </div>
+          <div class="calc-display" aria-live="polite">
+            <small id="calcExpression">Ready</small>
+            <output id="calcResult">0</output>
+          </div>
+          <div class="calc-shortcuts" aria-label="Contractor calculator shortcuts">
+            <button type="button" data-calc-action="gst">+ GST 18%</button>
+            <button type="button" data-calc-action="percent">%</button>
+            <button type="button" data-calc-action="backspace">⌫</button>
+          </div>
+          <div class="calc-grid" aria-label="Calculator keys">
+            <button type="button" data-calc-value="7">7</button>
+            <button type="button" data-calc-value="8">8</button>
+            <button type="button" data-calc-value="9">9</button>
+            <button class="operator" type="button" data-calc-value="/">÷</button>
+            <button type="button" data-calc-value="4">4</button>
+            <button type="button" data-calc-value="5">5</button>
+            <button type="button" data-calc-value="6">6</button>
+            <button class="operator" type="button" data-calc-value="*">×</button>
+            <button type="button" data-calc-value="1">1</button>
+            <button type="button" data-calc-value="2">2</button>
+            <button type="button" data-calc-value="3">3</button>
+            <button class="operator" type="button" data-calc-value="-">−</button>
+            <button type="button" data-calc-value="0">0</button>
+            <button type="button" data-calc-value=".">.</button>
+            <button class="equals" type="button" data-calc-action="equals">=</button>
+            <button class="operator" type="button" data-calc-value="+">+</button>
+          </div>
+        </section>
+
+        <section class="settings-panel" aria-labelledby="settings-title">
+          <div>
+            <p class="eyebrow">Settings</p>
+            <h2 id="settings-title">Appearance</h2>
+          </div>
+          <label class="theme-toggle">
+            <input id="themeToggle" type="checkbox" />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span>Dark</span>
+          </label>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Business control center</p>
+            <h2>Track every rupee moving in and out.</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="privacy-control">
+              <button
+                id="privacyToggle"
+                class="icon-button"
+                type="button"
+                aria-label="Hide prices"
+                title="Hide prices"
+                aria-pressed="false"
+              >
+                <span class="icon" data-icon="lock"></span>
+              </button>
+              <small id="privacyLabel">Hide values</small>
+            </div>
+            <button class="icon-button" type="button" aria-label="Search">
+              <span class="icon" data-icon="search"></span>
+            </button>
+            <button class="primary-action" type="button">
+              <span class="icon" data-icon="upload"></span>
+              Upload Entry
+            </button>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="Financial summary">
+          <article class="summary-tile">
+            <span class="tile-icon blue" data-icon="wallet"></span>
+            <p>Total Balance</p>
+            <strong data-summary="balance">Rs 0</strong>
+            <small data-summary-status>Connecting to Supabase</small>
+          </article>
+          <article class="summary-tile">
+            <span class="tile-icon green" data-icon="inflow"></span>
+            <p>Money To Receive</p>
+            <strong data-summary="receivable">Rs 0</strong>
+            <small>Pending client payments</small>
+          </article>
+          <article class="summary-tile">
+            <span class="tile-icon amber" data-icon="outflow"></span>
+            <p>Money To Pay</p>
+            <strong data-summary="payable">Rs 0</strong>
+            <small>Suppliers, labor, vendors</small>
+          </article>
+          <article class="summary-tile">
+            <span class="tile-icon red" data-icon="alert"></span>
+            <p>Due This Week</p>
+            <strong data-summary="due">0</strong>
+            <small>Upcoming reminders</small>
+          </article>
+        </section>
+
+        <section id="overview" class="workspace">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Front page</p>
+              <h2>Important Business Buttons</h2>
+            </div>
+            <button
+              id="layoutToggle"
+              class="secondary-action"
+              type="button"
+              aria-pressed="false"
+            >
+              <span class="icon" data-icon="settings"></span>
+              <span id="layoutToggleText">Manage Layout</span>
+            </button>
+          </div>
+
+          <div class="action-grid">
+            <button id="expenses" class="feature-button" type="button" data-layout-id="expenses">
+              <span class="feature-icon" data-icon="receipt"></span>
+              <span>
+                <strong>Expenses</strong>
+                <small>Material, fuel, rent, food, transport, tools</small>
+              </span>
+            </button>
+            <button id="credit" class="feature-button" type="button" data-layout-id="credit">
+              <span class="feature-icon" data-icon="credit"></span>
+              <span>
+                <strong>Credit</strong>
+                <small>Payments received, advances, project income</small>
+              </span>
+            </button>
+            <button id="debit" class="feature-button" type="button" data-layout-id="debit">
+              <span class="feature-icon" data-icon="debit"></span>
+              <span>
+                <strong>Debit</strong>
+                <small>Outgoing bank, cash, UPI, card transactions</small>
+              </span>
+            </button>
+            <button id="payables" class="feature-button" type="button" data-layout-id="payables">
+              <span class="feature-icon" data-icon="payable"></span>
+              <span>
+                <strong>Whom To Pay</strong>
+                <small>Labor, suppliers, subcontractors, due dates</small>
+              </span>
+            </button>
+            <button id="receivables" class="feature-button" type="button" data-layout-id="receivables">
+              <span class="feature-icon" data-icon="receivable"></span>
+              <span>
+                <strong>How Much To Get</strong>
+                <small>Client-wise pending money and follow-ups</small>
+              </span>
+            </button>
+            <button class="feature-button" type="button" data-layout-id="projects">
+              <span class="feature-icon" data-icon="project"></span>
+              <span>
+                <strong>Projects</strong>
+                <small>Site-wise cost, billing, profit, status</small>
+              </span>
+            </button>
+            <button class="feature-button" type="button" data-layout-id="clients">
+              <span class="feature-icon" data-icon="people"></span>
+              <span>
+                <strong>Clients & Vendors</strong>
+                <small>Contacts, balances, history, documents</small>
+              </span>
+            </button>
+            <button class="feature-button" type="button" data-layout-id="invoices">
+              <span class="feature-icon" data-icon="invoice"></span>
+              <span>
+                <strong>Invoices</strong>
+                <small>Bills raised, paid, overdue, partially paid</small>
+              </span>
+            </button>
+            <button class="feature-button" type="button" data-layout-id="due-dates">
+              <span class="feature-icon" data-icon="calendar"></span>
+              <span>
+                <strong>Due Dates</strong>
+                <small>Payment reminders and collection schedule</small>
+              </span>
+            </button>
+            <button id="reports" class="feature-button" type="button" data-layout-id="reports">
+              <span class="feature-icon" data-icon="report"></span>
+              <span>
+                <strong>Reports</strong>
+                <small>Profit, loss, cash flow, monthly summary</small>
+              </span>
+            </button>
+            <button class="feature-button" type="button" data-layout-id="documents">
+              <span class="feature-icon" data-icon="file"></span>
+              <span>
+                <strong>Documents</strong>
+                <small>Receipts, agreements, site photos, bills</small>
+              </span>
+            </button>
+            <button class="feature-button" type="button" data-layout-id="sheet-sync">
+              <span class="feature-icon" data-icon="sheet"></span>
+              <span>
+                <strong>Sheet Sync</strong>
+                <small>Connect Excel or Google Sheets later</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="activity-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Today</p>
+                <h2>Recent Activity</h2>
+              </div>
+              <button class="text-action" type="button">View all</button>
+            </div>
+            <ul class="activity-list">
+              <li>
+                <span class="status-dot info"></span>
+                <div>
+                  <strong>No uploaded entries yet</strong>
+                  <small>Your connected sheet data will appear here.</small>
+                </div>
+              </li>
+              <li>
+                <span class="status-dot success"></span>
+                <div>
+                  <strong>Ready for live data</strong>
+                  <small>Buttons are structured for future links and automations.</small>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="insight-panel">
+            <p class="eyebrow">Smart view</p>
+            <h2>Contractor essentials</h2>
+            <div class="insight-list">
+              <span>Cash in hand</span>
+              <span>Bank balance</span>
+              <span>Site-wise profit</span>
+              <span>Overdue clients</span>
+              <span>GST / tax notes</span>
+              <span>Labor payment log</span>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js?v=1"></script>
+    <script src="script.js?v=24"></script>
+  </body>
+</html>
